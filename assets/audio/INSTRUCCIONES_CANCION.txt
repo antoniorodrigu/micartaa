@@ -1,0 +1,13 @@
+Para colocar la canción elegida ("Creo En Ti" - Reik):
+
+1. Descarga el audio en formato MP3 del video de YouTube:
+   https://youtu.be/LcKVOWOdFvY
+
+2. Guárdalo dentro de esta carpeta con el nombre exacto:
+
+romantic-song.mp3
+
+Ruta completa del archivo:
+assets/audio/romantic-song.mp3
+
+En cuanto coloques el archivo romantic-song.mp3, la canción sonarás perfectamente al presionar PLAY en la página.

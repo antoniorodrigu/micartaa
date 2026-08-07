@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#16090d">
+  <meta name="description" content="Un pequeño detalle para Mika.">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Para Mika">
+  <meta property="og:description" content="Un detalle especial creado para Mika.">
+  <meta property="og:image" content="./assets/images/decorative-heart.webp">
+
+  <title>Para Mika</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="./assets/icons/favicon.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+  <!-- GSAP & ScrollTrigger via CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <!-- Estilos CSS -->
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body class="no-scroll">
+
+  <!-- Barra de progreso de lectura -->
+  <div id="progress-bar"></div>
+
+  <!-- Canvas de partículas y efectos visuales -->
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- Destello de transición -->
+  <div id="glowing-heart-overlay" class="glowing-heart-overlay"></div>
+
+  <!-- PANTALLA DE BIENVENIDA -->
+  <div id="welcome-screen" class="welcome-screen">
+    <div class="welcome-content">
+      <span class="welcome-badge">Un detalle para ti</span>
+      <h1 class="welcome-title">Tengo algo especial para ti, Mika</h1>
+      <p class="welcome-subtitle">Un detalle sencillo que quería compartir contigo.</p>
+      <button id="btn-open-surprise" class="btn-primary pulse-btn" aria-label="Abrir la sorpresa para Mika">
+        <span>Abrir sorpresa</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- CONTENEDOR PRINCIPAL DEL SITIO -->
+  <div class="main-wrapper">
+
+    <!-- SECCIÓN 1: PORTADA PRINCIPAL (HERO) -->
+    <section id="hero" class="hero-section">
+      <div class="hero-card">
+        <span class="section-tag">Para Mika</span>
+        <h1 class="hero-title">Para <span class="highlight-name">Mika</span>, con mucho cariño</h1>
+        <div class="gold-divider"></div>
+        <p class="hero-subtitle">Desde que empezamos a hablar ayer por Facebook, se me hizo muy lindo conocerte.</p>
+        <p class="hero-desc">Quise prepararte este pequeño detalle para sacarte una sonrisa y decirte lo mucho que disfruto platicar contigo.</p>
+        <button id="btn-discover" class="btn-secondary">Conocer más</button>
+      </div>
+
+      <a href="#presentation" class="scroll-indicator" aria-label="Bajar a la siguiente sección">
+        <span>Continuar</span>
+        <div class="scroll-arrow"></div>
+      </a>
+    </section>
+
+    <!-- SECCIÓN 2: PRESENTACIÓN -->
+    <section id="presentation">
+      <div class="section-header">
+        <span class="section-tag">Nuestras pláticas</span>
+        <h2 class="section-title">Qué lindo fue empezar a hablar contigo</h2>
+      </div>
+      <div class="presentation-container">
+        <div class="presentation-text">
+          <p>A veces uno se cruza con alguien por internet sin esperarlo y la conversación simplemente fluye. Eso me pasó contigo desde el primer momento que hablamos.</p>
+          <p>Recién ayer empezamos a platicar, pero me alegra cada mensaje y cada momento en el que podemos conversar un rato.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: RAZONES POR LAS QUE ME GUSTA HABLAR CONTIGO -->
+    <section id="reasons">
+      <div class="section-header">
+        <span class="section-tag">Lo que me gusta</span>
+        <h2 class="section-title">Razones por las que me gusta hablar contigo</h2>
+      </div>
+
+      <div class="reasons-grid">
+        <!-- Tarjeta 1 -->
+        <div class="reason-card" tabindex="0">
+          <div class="card-number">01</div>
+          <h3 class="card-title">Tu forma de ser</h3>
+          <p class="card-text">Tienes una manera muy linda y tranquila de expresarte. Se siente súper cómodo hablar contigo.</p>
+        </div>
+
+        <!-- Tarjeta 2 -->
+        <div class="reason-card" tabindex="0">
+          <div class="card-number">02</div>
+          <h3 class="card-title">Alegras mis días</h3>
+          <p class="card-text">Cada vez que me llega un mensaje tuyo, me sacas una sonrisa y se siente muy bonito.</p>
+        </div>
+
+        <!-- Tarjeta 3 -->
+        <div class="reason-card" tabindex="0">
+          <div class="card-number">03</div>
+          <h3 class="card-title">Tu buena vibra</h3>
+          <p class="card-text">Transmites una vibra muy bonita y sincera que no se encuentra fácilmente.</p>
+        </div>
+
+        <!-- Tarjeta 4 -->
+        <div class="reason-card" tabindex="0">
+          <div class="card-number">04</div>
+          <h3 class="card-title">Nuestras pláticas</h3>
+          <p class="card-text">Me quedo siempre con ganas de seguir conversando y saber más sobre tus cosas.</p>
+        </div>
+
+        <!-- Tarjeta 5 -->
+        <div class="reason-card" tabindex="0">
+          <div class="card-number">05</div>
+          <h3 class="card-title">Conocernos sin prisa</h3>
+          <p class="card-text">Me gusta que todo vaya paso a paso, con tranquilidad y sin ningún tipo de presión.</p>
+        </div>
+
+        <!-- Tarjeta 6 -->
+        <div class="reason-card" tabindex="0">
+          <div class="card-number">06</div>
+          <h3 class="card-title">Lo inesperado</h3>
+          <p class="card-text">Llegaste de forma repentina a mi Facebook, pero te has vuelto una persona muy linda de tratar.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 4: SOBRE & CARTA INTERACTIVA DESPLEGABLE CON RESPUESTA A WHATSAPP -->
+    <section id="letter" class="letter-section">
+      <div class="section-header">
+        <span class="section-tag">Un mensaje para ti</span>
+        <h2 class="section-title">Una carta para ti</h2>
+      </div>
+
+      <div class="envelope-wrapper" id="envelope-wrapper" onclick="toggleInlineLetter(event)">
+        <div id="envelope-trigger" class="envelope-box">
+          <div class="wax-seal">M</div>
+          <div class="envelope-recipient">Para Mika</div>
+          <div class="envelope-prompt" id="envelope-prompt-text">Toca aquí para leer la carta</div>
+        </div>
+
+        <!-- CARTA DIRECTA DESPLEGABLE INLINE -->
+        <div id="inline-letter-paper" class="inline-letter-paper">
+          <div class="letter-header">Mika:</div>
+          <div class="letter-body">
+            <p class="letter-para">Quería prepararte un detalle diferente, algo sencillo pero hecho con muchas ganas para sacarte una sonrisa.</p>
+            <p class="letter-para">Desde que empezamos a platicar por Facebook, me llamó mucho la atención lo linda que eres para tratar, la calma que transmites y lo a gusto que se siente hablar contigo.</p>
+            <p class="letter-para">Sé que recién ayer empezamos a platicar y que todavía no nos conocemos en persona. Justo por eso quise hacer esto: sin exagerar nada, sin apurar las cosas, solo para decirte de una forma bonita que me alegra haberte encontrado.</p>
+            <p class="letter-para">Me gusta mucho conversar contigo, conocer tus gustos y sentir que poco a poco nos vamos teniendo más confianza.</p>
+            <p class="letter-para">Tal vez unas cuantas palabras no alcancen a explicar todo, pero quería que vieras que preparé este espacio pensando especialmente en ti.</p>
+            <p class="letter-para">Ojalá sigamos platicando así de bonito, compartiendo risas y dejando que todo fluya con calma.</p>
+            <p class="letter-para">Gracias por responder aquel mensaje y por ser tan linda conmigo.</p>
+          </div>
+          <div class="letter-signature">Con cariño.</div>
+
+          <!-- CAMPO PARA RESPONDER A WHATSAPP -->
+          <div class="letter-reply-box" onclick="event.stopPropagation()">
+            <div class="reply-title">Escríbeme tu respuesta</div>
+            <textarea id="reply-message" class="reply-textarea" rows="3" placeholder="Escribe aquí lo que quieras decirme..."></textarea>
+            <button id="btn-send-whatsapp" class="btn-primary" onclick="sendWhatsAppReply(event)">
+              <span>Enviar respuesta a mi WhatsApp</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 5: CONTADOR ROMÁNTICO -->
+    <section id="counter">
+      <div class="section-header">
+        <span class="section-tag">Tiempo compartido</span>
+        <h2 class="section-title">El tiempo desde que empezamos a platicar</h2>
+      </div>
+
+      <div id="counter-grid" class="counter-grid">
+        <div class="counter-block">
+          <div id="count-days" class="counter-number">00</div>
+          <div class="counter-label">Días</div>
+        </div>
+        <div class="counter-block">
+          <div id="count-hours" class="counter-number">00</div>
+          <div class="counter-label">Horas</div>
+        </div>
+        <div class="counter-block">
+          <div id="count-minutes" class="counter-number">00</div>
+          <div class="counter-label">Minutos</div>
+        </div>
+        <div class="counter-block">
+          <div id="count-seconds" class="counter-number">00</div>
+          <div class="counter-label">Segundos</div>
+        </div>
+      </div>
+      <div id="counter-future-msg" class="counter-future-msg">Muy pronto comenzará esta historia.</div>
+    </section>
+
+    <!-- SECCIÓN 6: FRASES ESPECIALES -->
+    <section id="phrases">
+      <div class="section-header">
+        <span class="section-tag">Frases</span>
+        <h2 class="section-title">Frases para ti</h2>
+      </div>
+
+      <div class="phrases-container">
+        <div class="phrase-slide active">
+          <p class="phrase-text">“Qué lindo fue encontrarte por aquí.”</p>
+        </div>
+        <div class="phrase-slide">
+          <p class="phrase-text">“Hablar contigo le da un toque muy bonito a mi día.”</p>
+        </div>
+        <div class="phrase-slide">
+          <p class="phrase-text">“Me gusta conocerte con calma y sin prisas.”</p>
+        </div>
+        <div class="phrase-slide">
+          <p class="phrase-text">“A veces las personas que llegan por casualidad terminan siendo las más especiales.”</p>
+        </div>
+        <div class="phrase-slide">
+          <p class="phrase-text">“Pensé en este pequeño detalle para sacarte una sonrisa.”</p>
+        </div>
+        <div class="phrase-slide">
+          <p class="phrase-text">“Espero que sigamos platicando mucho más tiempo.”</p>
+        </div>
+
+        <div id="phrases-dots" class="phrases-dots"></div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 7: MENSAJE FINAL Y FIRMA -->
+    <section id="final-message">
+      <div class="final-container">
+        <span class="section-tag">Cierre</span>
+        <h2 class="section-title" style="margin-bottom: 30px;">Gracias por ser tan linda</h2>
+        
+        <p class="final-text">Este pequeño rincón es solo un detalle para mostrarte lo mucho que disfruto platicar contigo.</p>
+        <p class="final-text">Vamos paso a paso, pero realmente me encanta seguir conociéndote cada día un poco más.</p>
+        
+        <div class="final-signature">Con cariño, para Mika.</div>
+
+        <div class="final-actions">
+          <button id="btn-replay" class="btn-primary">Volver al inicio</button>
+          <button id="btn-re-read" class="btn-secondary" onclick="toggleInlineLetter(event)">Volver a leer la carta</button>
+        </div>
+      </div>
+    </section>
+
+  </div> <!-- /main-wrapper -->
+
+  <!-- REPRODUCTOR DE MÚSICA FLOTANTE (OCULTO EN CSS) -->
+  <div id="music-player" class="music-player">
+    <audio id="bg-music" src="./assets/audio/romantic-song.mp3" preload="auto" loop></audio>
+    <button id="btn-music-toggle" class="btn-music-toggle" aria-label="Reproducir o pausar música">
+      <span id="music-btn-icon">PLAY</span>
+    </button>
+    <div class="music-info">
+      <span class="music-title">Creo En Ti - Reik</span>
+    </div>
+  </div>
+
+  <!-- NOTIFICACIÓN TOAST -->
+  <div id="toast-msg" class="toast-msg">Música de fondo cargada</div>
+
+  <!-- BOTÓN VOLVER ARRIBA -->
+  <button id="btn-back-to-top" class="back-to-top" aria-label="Volver arriba">↑</button>
+
+  <!-- LÓGICA JAVASCRIPT -->
+  <script src="./script.js"></script>
+</body>
+</html>
